@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Обзоры и рекомендации | Ваш надёжный партнёр</title>
+    <meta name="description" content="Честные обзоры товаров и сервисов. Помогаем выбрать лучшее. Участвуем в партнёрской программе Admitad.">
+    <meta name="yandex-verification" content="ваш-код-верификации" /> <!-- Замените при необходимости -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255,255,255,0.9);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #374151;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #111827;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        section:last-child {
+            border-bottom: none;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: #1f2937;
+        }
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 16px 0 8px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+            text-align: center;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #4b5563;
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #eef2ff;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+        }
+        .offer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .offer-item {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+        }
+        .offer-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        .offer-info p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        .contact-form {
+            max-width: 600px;
+            background: white;
+            padding: 32px;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 16px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .contact-info {
+            margin-top: 40px;
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .contact-card {
+            background: white;
+            padding: 20px 28px;
+            border-radius: 28px;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+        }
+        footer {
+            background-color: #1f2937;
+            color: #cbd5e1;
+            padding: 40px 0;
+            text-align: center;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav ul {
+                gap: 20px;
+            }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.6rem; }
+            section { padding: 48px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">SmartChoice</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О проекте</a></li>
+                <li><a href="#offers">Партнёры</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#privacy">Политика</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Секция Главная -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Честные обзоры<br>для уверенного выбора</h1>
+            <p>Мы тестируем товары, сервисы и технологии. Только проверенные рекомендации. Участвуем в партнёрской программе Admitad.</p>
+            <a href="#offers" class="btn">Смотреть рекомендации</a>
+        </div>
+    </section>
+
+    <!-- Секция О проекте -->
+    <section id="about">
+        <div class="container">
+            <h2>О проекте</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3>Реальные тесты</h3>
+                    <p>Каждый продукт проверяется в реальных условиях. Никакой рекламы — только личный опыт.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Безопасность данных</h3>
+                    <p>Мы не передаём ваши данные третьим лицам. Вся информация под защитой.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Партнёрская честность</h3>
+                    <p>Мы являемся участником партнёрской сети Admitad и получаем комиссию за покупки по нашим ссылкам — это помогает развивать проект.</p>
+                </div>
+            </div>
+            <div style="margin-top: 48px; background: #eef2ff; border-radius: 32px; padding: 32px; text-align: center;">
+                <p style="font-size: 1.1rem;"><strong>SmartChoice</strong> — независимый сайт обзоров. Основан в 2024 году. Наша цель — экономить ваше время и деньги.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Партнёрские предложения (обязательно для Admitad) -->
+    <section id="offers">
+        <div class="container">
+            <h2>Рекомендуем</h2>
+            <p>Переходя по этим ссылкам, вы поддерживаете наш проект. Цена для вас не меняется.</p>
+            <div class="offer-list">
+                <div class="offer-item">
+                    <div class="offer-info">
+                        <h4>✔️ Яндекс Маркет — лучшие цены на электронику</h4>
+                        <p>Тысячи отзывов, быстрая доставка. Проверенный партнёр.</p>
+                    </div>
+                    <a href="#" class="btn btn-secondary" style="background:#e5e7eb;">Перейти на сайт</a>
+                </div>
+                <div class="offer-item">
+                    <div class="offer-info">
+                        <h4>📦 Ozon — скидки до 70% на товары для дома</h4>
+                        <p>Огромный ассортимент, кешбэк и быстрая доставка.</p>
+                    </div>
+                    <a href="#" class="btn btn-secondary">Узнать цену</a>
+                </div>
+                <div class="offer-item">
+                    <div class="offer-info">
+                        <h4>✈️ Путешествия — отели и авиабилеты</h4>
+                        <p>Сравните цены на Travelpayouts и сэкономьте до 30%.</p>
+                    </div>
+                    <a href="#" class="btn btn-secondary">Найти тур</a>
+                </div>
+            </div>
+            <p style="margin-top: 24px; font-size: 0.85rem; color: #6b7280;">* Некоторые ссылки являются партнёрскими. Это значит, что мы можем получить комиссию за покупку.</p>
+        </div>
+    </section>
+
+    <!-- Секция Контакты -->
+    <section id="contact">
+        <div class="container">
+            <h2>Свяжитесь с нами</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+                <div class="contact-form">
+                    <form id="callback-form" action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email для ответа" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Ваш вопрос или предложение"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Отправить сообщение</button>
+                        <p style="font-size: 0.8rem; margin-top: 12px;">Нажимая на кнопку, вы соглашаетесь с <a href="#privacy">политикой обработки данных</a>.</p>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div style="font-size: 2rem;">📧</div>
+                        <h3>Email</h3>
+                        <p>hello@smartchoice.ru</p>
+                        <p>support@smartchoice.ru</p>
+                    </div>
+                    <div class="contact-card">
+                        <div style="font-size: 2rem;">📍</div>
+                        <h3>Адрес</h3>
+                        <p>г. Москва, ул. Тверская, д. 7</p>
+                        <p>Для писем: 127006, а/я 15</p>
+                    </div>
+                    <div class="contact-card">
+                        <div style="font-size: 2rem;">📱</div>
+                        <h3>Соцсети</h3>
+                        <p>Telegram: @smartchoice_news</p>
+                        <p>VK: vk.com/smartchoice</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Политика конфиденциальности (обязательно для Admitad) -->
+    <section id="privacy">
+        <div class="container">
+            <h2>Политика конфиденциальности</h2>
+            <div style="background: white; border-radius: 28px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                <p><strong>1. Общие положения</strong><br>
+                Настоящая политика обработки персональных данных составлена в соответствии с требованиями законодательства РФ и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые SmartChoice.</p>
+                
+                <p><strong>2. Какие данные мы собираем</strong><br>
+                При отправке формы обратной связи мы можем запросить ваше имя и email. Также автоматически собираются технические данные (IP-адрес, тип браузера, cookies).</p>
+                
+                <p><strong>3. Цели обработки данных</strong><br>
+                - Ответ на ваши обращения<br>
+                - Улучшение работы сайта<br>
+                - Выполнение обязательств перед партнёрами (Admitad)</p>
+                
+                <p><strong>4. Передача данных третьим лицам</strong><br>
+                Мы не передаём ваши личные данные третьим лицам, за исключением случаев, предусмотренных законом. Партнёрская сеть Admitad может получать обезличенную статистику переходов по ссылкам.</p>
+                
+                <p><strong>5. Cookies</strong><br>
+                Сайт использует файлы cookie для персонализации и сбора статистики через сервисы веб-аналитики (Яндекс.Метрика, Google Analytics). Вы можете отключить cookie в настройках браузера.</p>
+                
+                <p><strong>6. Контактная информация</strong><br>
+                По всем вопросам обработки данных обращайтесь: <a href="mailto:privacy@smartchoice.ru">privacy@smartchoice.ru</a> или через форму в разделе "Контакты".</p>
+                
+                <p><em>Дата актуализации: 28 мая 2026 г.</em></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 SmartChoice — независимые обзоры. Участник партнёрской программы <strong>Admitad</strong>.</p>
+        <p style="margin-top: 12px;">
+            <a href="#home">Главная</a>&nbsp;|&nbsp;
+            <a href="#about">О нас</a>&nbsp;|&nbsp;
+            <a href="#privacy">Политика</a>
+        </p>
+        <p style="margin-top: 24px; font-size: 0.8rem;">Для верификации домена в Admitad создайте в корне сайта файл <code>admitad-verify.txt</code> с кодом, который выдаст платформа.</p>
+    </div>
+</footer>
+
+<script>
+    // Простая обработка формы (имитация отправки)
+    document.getElementById('callback-form')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Спасибо! Ваше сообщение отправлено. Мы ответим в ближайшее время.');
+        this.reset();
+    });
+
+    // Плавная прокрутка для всех якорных ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#") return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
